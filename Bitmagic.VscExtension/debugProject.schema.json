@@ -439,6 +439,10 @@
       "description": "Don't play audio. Emulation is unaffected.",
       "type": "boolean"
     },
+    "hotKeys": {
+      "description": "Let the emulator window use Ctrl+Menu key combinations: Ctrl+Menu+N presses the NMI button. Off by default, so every key goes to the X16.",
+      "type": "boolean"
+    },
     "romSource": {
       "$id": "RomSource[]",
       "description": "Files to be loaded into ROM.",
