@@ -2,7 +2,7 @@
     "name": "bitmagic",
     "displayName": "BitMagic X16 Debugger",
     "description": "BitMagic Commander X16 Debugger and Development Solution",
-    "version": "0.1.92",
+    "version": "0.1.93",
     "preview": false,
     "publisher": "yazwh0",
     "icon": "package/butterfly.png",
@@ -370,8 +370,12 @@
                             "items": {
                                 "type": "object",
                                 "properties": {
-                                    "Location": { "type": "number" },
-                                    "Value": { "type": "number" }
+                                    "Location": {
+                                        "type": "number"
+                                    },
+                                    "Value": {
+                                        "type": "number"
+                                    }
                                 }
                             },
                             "description": "Omit for a fresh scan. On a narrowing call, pass back exactly the locations array the previous call returned."
