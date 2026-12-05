@@ -578,6 +578,18 @@
         ],
         "commands": [
             {
+                "command": "bitmagic.openProjectSettings",
+                "title": "Open Project Settings",
+                "category": "BitMagic",
+                "icon": "$(settings-gear)"
+            },
+            {
+                "command": "bitmagic.openProjectJson",
+                "title": "Open Project Settings (JSON)",
+                "category": "BitMagic",
+                "icon": "$(json)"
+            },
+            {
                 "command": "extension.bmasm-debug.runInOfficialEmulator",
                 "title": "Run Project In The Official Emulator",
                 "category": "BitMagic",
@@ -685,6 +697,18 @@
                 }
             }
         ],
+        "customEditors": [
+            {
+                "viewType": "bitmagic.projectEditor",
+                "displayName": "BitMagic Project Settings",
+                "selector": [
+                    {
+                        "filenamePattern": "**/project.json"
+                    }
+                ],
+                "priority": "option"
+            }
+        ],
         "jsonValidation": [
             {
                 "fileMatch": "project.json",
@@ -694,7 +718,7 @@
         "viewsWelcome": [
             {
                 "view": "bitmagicWelcomeView",
-                "contents": "### Welcome to BitMagic!\n\n- [Get Started](https://bitmagic.org/getting-started/)\n- [Documentation](https://bitmagic.org/docs/)\n",
+                "contents": "### Welcome to BitMagic!\n\n- [Get Started](https://bitmagic.org/getting-started/)\n- [Documentation](https://bitmagic.org/docs/)\n\n[Project Settings](command:bitmagic.openProjectSettings)\n",
                 "actions": [
                     {
                         "title": "Create New Project",
@@ -704,7 +728,30 @@
             }
         ],
         "menus": {
+            "editor/title": [
+                {
+                    "command": "bitmagic.openProjectSettings",
+                    "group": "navigation",
+                    "when": "resourceFilename == project.json && activeEditor == workbench.editors.files.textFileEditor"
+                },
+                {
+                    "command": "bitmagic.openProjectJson",
+                    "group": "navigation",
+                    "when": "activeCustomEditorId == bitmagic.projectEditor"
+                }
+            ],
+            "commandPalette": [
+                {
+                    "command": "bitmagic.openProjectJson",
+                    "when": "activeCustomEditorId == bitmagic.projectEditor"
+                }
+            ],
             "explorer/context": [
+                {
+                    "command": "bitmagic.openProjectSettings",
+                    "group": "navigation",
+                    "when": "resourceFilename == project.json"
+                },
                 {
                     "command": "bitmagic.openpreview",
                     "group": "1_modification",
@@ -726,6 +773,7 @@
         "decompress": "^4.2.1",
         "decompress-targz": "^4.1.1",
         "get-port": "^7.1.0",
+        "jsonc-parser": "^3.3.1",
         "react": "^19.3.0",
         "vsce": "^2.15.0",
         "vscode-languageclient": "^9.0.1",

@@ -179,6 +179,28 @@ const frameControlViewWebviewConfig = {
     ],
 };
 
+// The project.json settings page
+/** @type BuildOptions */
+const projectEditorWebviewConfig = {
+    ...baseConfig,
+    target: "es2020",
+    format: "esm",
+    entryPoints: [
+        "./src/projectEditor/projectEditor.webview.ts"
+    ],
+    outdir: "./out/",
+    plugins: [
+        copy({
+            resolveFrom: "cwd",
+            assets: [
+                { from: ["./src/projectEditor/projectEditor.css"], to: ["./out"] },
+                { from: ["./node_modules/@vscode/codicons/dist/codicon.css"], to: ["./out"] },
+                { from: ["./node_modules/@vscode/codicons/dist/codicon.ttf"], to: ["./out"] },
+            ],
+        }),
+    ],
+};
+
 // This watch config adheres to the conventions of the esbuild-problem-matchers
 // extension (https://github.com/connor4312/esbuild-problem-matchers#esbuild-via-js)
 /** @type BuildOptions */
@@ -239,6 +261,10 @@ const watchConfig = {
                 ...frameControlViewWebviewConfig,
                 ...watchConfig,
             });
+            await build({
+                ...projectEditorWebviewConfig,
+                ...watchConfig,
+            });
             console.log("[watch] build finished");
         } else {
             // Build extension and webview code
@@ -250,6 +276,7 @@ const watchConfig = {
             await build(spriteViewWebviewConfig);
             await build(cpuProfilerViewWebviewConfig);
             await build(frameControlViewWebviewConfig);
+            await build(projectEditorWebviewConfig);
             console.log("build complete");
         }
     } catch (err) {

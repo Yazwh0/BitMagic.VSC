@@ -23,6 +23,7 @@ import { Console } from 'console';
 import { GeneratedFileDocumentProvider } from './generatedFiles';
 import { CpuProfilerView } from './cpuProfilerView/cpuProfilerView';
 import { FrameControlView } from './frameControlView/frameControlView';
+import { ProjectEditorProvider } from './projectEditor/projectEditor';
 import { registerLmTools } from './lmTools';
 import { findHoverExpression } from './hoverText.logic';
 
@@ -207,6 +208,7 @@ export function activate(context: vscode.ExtensionContext) {
 	SpriteView.activate(context);
 	CpuProfilerView.activate(context);
 	FrameControlView.activate(context);
+	ProjectEditorProvider.activate(context);
 
 	// boilerplate
 

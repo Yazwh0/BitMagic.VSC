@@ -1,78 +1,91 @@
 {
-  "$id": "X16DebugProject",
-  "type": [
-    "object",
-    "null"
-  ],
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BitMagic debug project",
+  "type": "object",
+  "additionalProperties": true,
   "properties": {
     "startStepping": {
       "description": "Start the application in stepping mode.",
-      "type": "boolean"
+      "x-category": "Startup",
+      "type": "boolean",
+      "default": false
     },
     "source": {
       "description": "Main source file.",
-      "type": [
-        "string",
-        "null"
-      ]
+      "x-category": "Program",
+      "x-editor": "file",
+      "x-fileFilter": [
+        "bmasm"
+      ],
+      "type": "string",
+      "default": ""
     },
     "directRun": {
       "description": "Directly run the compiled code, or if false compile the source and add it as a file to the SDCard.",
-      "type": "boolean"
+      "x-category": "Program",
+      "type": "boolean",
+      "default": false
     },
     "autobootRun": {
       "description": "Run the main application by creating a AUTOBOOT.X16 file. This will not overwrite if the file already exists.",
-      "type": "boolean"
+      "x-category": "Program",
+      "type": "boolean",
+      "default": true
     },
     "autobootFile": {
       "description": "Run the named file by creating a AUTOBOOT.X16 file. This will not overwrite if the file already exists. Will override AutobootRun.",
-      "type": [
-        "string",
-        "null"
-      ]
+      "x-category": "Program",
+      "type": "string",
+      "default": ""
     },
     "outputFolder": {
       "description": "Location to save the .prg and other files from the source file on the host. (Not on the sdcard.)",
-      "type": [
-        "string",
-        "null"
-      ]
+      "x-category": "Program",
+      "x-editor": "folder",
+      "type": "string",
+      "default": ""
     },
     "startAddress": {
       "description": "Start address. If omitted or -1, will start the ROM normally from the vector at $fffc.",
-      "type": "integer"
+      "x-category": "Startup",
+      "x-editor": "address",
+      "type": "integer",
+      "default": -1
     },
     "romFile": {
       "description": "ROM file to use.",
-      "type": [
-        "string",
-        "null"
-      ]
+      "x-category": "ROM and Symbols",
+      "x-editor": "file",
+      "x-fileFilter": [
+        "bin"
+      ],
+      "type": "string",
+      "default": ""
     },
     "emulatorDirectory": {
-      "description": "Folder for the official X16 Emulator.\r\nThe rom.bin file from this directory will be used if not set by RomFile.\r\nSymbols for the ROM banks will also be loaded from here, using the names from RomBankNames + .sym extension.",
-      "type": [
-        "string",
-        "null"
-      ]
+      "description": "Folder for the official X16 Emulator.\nThe rom.bin file from this directory will be used if not set by RomFile.\nSymbols for the ROM banks will also be loaded from here, using the names from RomBankNames + .sym extension.",
+      "x-category": "ROM and Symbols",
+      "x-editor": "folder",
+      "type": "string",
+      "default": ""
     },
     "symbols": {
-      "$id": "SymbolsFile[]",
       "description": "List of files that can be imported for symbols.",
-      "type": [
-        "array",
-        "null"
-      ],
+      "x-category": "ROM and Symbols",
+      "type": "array",
+      "default": [],
       "items": {
-        "$id": "symbolsFile",
-        "type": [
-          "object",
-          "null"
-        ],
+        "type": "object",
+        "additionalProperties": true,
         "properties": {
           "symbols": {
             "description": "File name.",
-            "type": "string"
+            "x-editor": "file",
+            "x-fileFilter": [
+              "sym"
+            ],
+            "type": "string",
+            "default": ""
           },
           "romBank": {
             "description": "ROM bank that the symbols are for. Omit if not a rombank file. If set any symbols in the ROM area will be discarded.",
@@ -90,336 +103,529 @@
           },
           "filename": {
             "description": "X16 Filename that the symbols are for. Omit if not a X16 binary.",
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string",
+            "default": ""
           },
           "rangeDefinitions": {
-            "$id": "RangeDefinition[]",
             "description": "Range of memory that is a jump table. Used to create extra symbols.",
-            "type": [
-              "array",
-              "null"
-            ],
+            "type": "array",
+            "default": [],
             "items": {
-              "$id": "rangeDefinition",
-              "type": [
-                "object",
-                "null"
-              ],
+              "type": "object",
+              "additionalProperties": true,
               "properties": {
                 "start": {
-                  "description": "Start address of the jump table.",
-                  "type": [
-                    "string",
-                    "null"
-                  ]
+                  "description": "Start address of the jump table, in hex, eg 0xfebd.",
+                  "x-editor": "address",
+                  "type": "string",
+                  "default": ""
                 },
                 "end": {
-                  "description": "End address of the jump table.",
-                  "type": [
-                    "string",
-                    "null"
-                  ]
+                  "description": "End address of the jump table, in hex, eg 0xff80.",
+                  "x-editor": "address",
+                  "type": "string",
+                  "default": ""
                 },
                 "type": {
                   "description": "Type of definition, supported : 'jumptable'",
-                  "type": [
-                    "string",
-                    "null"
-                  ]
+                  "examples": [
+                    "jumptable"
+                  ],
+                  "type": "string",
+                  "default": "jumptable"
                 }
-              },
-              "required": [
-                "start",
-                "end",
-                "type"
-              ]
+              }
             }
           }
-        }
+        },
+        "required": [
+          "symbols"
+        ]
       }
     },
     "romBankNames": {
-      "$id": "String[]",
       "description": "Display names for the Rom banks.",
-      "type": [
-        "array",
-        "null"
+      "x-category": "ROM and Symbols",
+      "type": "array",
+      "default": [
+        "Kernal",
+        "Keymap",
+        "Dos",
+        "Fat32",
+        "Basic",
+        "Monitor",
+        "Charset",
+        "Diag",
+        "Graph",
+        "Demo",
+        "Audio",
+        "Util",
+        "Bannex",
+        "X16Edit1",
+        "X16Edit2",
+        "Basload"
       ],
       "items": {
-        "type": [
-          "string",
-          "null"
-        ]
+        "type": "string"
       }
     },
     "romBankSymbols": {
-      "$id": "String[]-1",
       "description": "Symbol file for Rom banks, if set it overrides the default.",
-      "type": [
-        "array",
-        "null"
-      ],
+      "x-category": "ROM and Symbols",
+      "type": "array",
+      "default": [],
       "items": {
-        "type": [
-          "string",
-          "null"
-        ]
+        "x-editor": "file",
+        "x-fileFilter": [
+          "sym"
+        ],
+        "type": "string"
       }
     },
     "ramBankNames": {
-      "$id": "String[]-2",
       "description": "Display names for the Ram banks.",
-      "type": [
-        "array",
-        "null"
-      ],
+      "x-category": "ROM and Symbols",
+      "type": "array",
+      "default": [],
       "items": {
-        "type": [
-          "string",
-          "null"
-        ]
+        "type": "string"
       }
     },
     "machine": {
       "description": "Machine to load globals from if there is no bmasm source.",
-      "type": [
-        "string",
-        "null"
+      "x-category": "Program",
+      "type": "string",
+      "default": "CommanderX16",
+      "enum": [
+        "NoMachine",
+        "CommanderX16R38",
+        "CommanderX16R39",
+        "CommanderX16R40",
+        "CommanderX16R41",
+        "CommanderX16R42",
+        "CommanderX16R43",
+        "CommanderX16R44",
+        "CommanderX16R45",
+        "CommanderX16R46",
+        "CommanderX16R47",
+        "CommanderX16R48",
+        "CommanderX16"
       ]
     },
     "keyboardBuffer": {
       "description": "Prefill the keyboard buffer with this data. 16bytes max, rest are discarded.",
-      "type": [
-        "string",
-        "null"
-      ]
+      "x-category": "Startup",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "integer",
+        "minimum": 0.0,
+        "maximum": 255.0
+      }
     },
     "mouseBuffer": {
       "description": "Prefill the mouse buffer with this data. 8bytes max, rest are discarded.",
-      "type": [
-        "string",
-        "null"
-      ]
+      "x-category": "Startup",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "integer",
+        "minimum": 0.0,
+        "maximum": 255.0
+      }
     },
     "nvRam": {
-      "$id": "rtcNvram",
       "description": "RTC NvRam Data.",
-      "type": [
-        "object",
-        "null"
-      ],
+      "x-category": "Startup",
+      "type": "object",
+      "additionalProperties": true,
       "properties": {
         "file": {
-          "description": "Filename to load into 0x00 -> 0x60 in the RTCs NVRAM.\r\n Not used if Data has values.",
-          "type": [
-            "string",
-            "null"
-          ]
+          "description": "Filename to load into 0x00 -> 0x60 in the RTCs NVRAM.\n Not used if Data has values.",
+          "x-editor": "file",
+          "type": "string",
+          "default": ""
         },
         "data": {
           "description": "Data to load into 0x00 -> 0x60 in the RTCs NVRAM.",
-          "type": [
-            "string",
-            "null"
-          ]
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "integer",
+            "minimum": 0.0,
+            "maximum": 255.0
+          }
         },
         "writeFile": {
           "description": "Filename to store the RTCs NVRAM in. This will overwrite.",
-          "type": [
-            "string",
-            "null"
-          ]
+          "x-editor": "file",
+          "type": "string",
+          "default": ""
         }
-      },
-      "required": [
-        "file",
-        "data",
-        "writeFile"
-      ]
+      }
     },
     "sdCard": {
       "description": "SD Card image to start with.",
-      "type": [
-        "string",
-        "null"
-      ]
+      "x-category": "SD Card",
+      "x-editor": "file",
+      "x-fileFilter": [
+        "bin",
+        "img",
+        "vhd",
+        "gz",
+        "zip"
+      ],
+      "type": "string",
+      "default": ""
     },
     "sdCardOutput": {
       "description": "SD Card image to write. Can have .gz or .zip extensions if compressed.",
-      "type": [
-        "string",
-        "null"
-      ]
+      "x-category": "SD Card",
+      "x-editor": "file",
+      "x-fileFilter": [
+        "bin",
+        "img",
+        "vhd",
+        "gz",
+        "zip"
+      ],
+      "type": "string",
+      "default": ""
     },
     "sdCardFinalOutput": {
       "description": "SD Card image to write once the emulation finishes. Can have .gz or .zip extensions if compressed.",
-      "type": [
-        "string",
-        "null"
-      ]
+      "x-category": "SD Card",
+      "x-editor": "file",
+      "x-fileFilter": [
+        "bin",
+        "img",
+        "vhd",
+        "gz",
+        "zip"
+      ],
+      "type": "string",
+      "default": ""
     },
     "sdCardFiles": {
-      "$id": "SdCardFile[]",
       "description": "Files to add to the root directory of the SDCard. Wildcards accepted.",
-      "type": [
-        "array",
-        "null"
-      ],
+      "x-category": "SD Card",
+      "type": "array",
+      "default": [],
       "items": {
-        "$id": "SdCardFile",
-        "type": [
-          "object",
-          "null"
-        ],
+        "type": "object",
+        "additionalProperties": true,
         "properties": {
           "source": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "description": "File on the host to copy to the SD card. Wildcards accepted.",
+            "x-editor": "file",
+            "type": "string",
+            "default": ""
           },
           "dest": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "description": "Folder on the SD card to copy to. The root if left out.",
+            "type": "string",
+            "default": ""
           },
           "allowOverwrite": {
-            "type": "boolean"
+            "description": "Replace the file if it's already on the SD card.",
+            "type": "boolean",
+            "default": true
           }
         }
       }
     },
     "cartridge": {
       "description": "Cartridge file to load.",
-      "type": [
-        "string",
-        "null"
-      ]
+      "x-category": "Hardware",
+      "x-editor": "file",
+      "x-fileFilter": [
+        "crt",
+        "bin"
+      ],
+      "type": "string",
+      "default": ""
     },
     "compileOptions": {
-      "$id": "compileOptions",
       "description": "Compilation Options.",
+      "x-category": "Compile",
       "type": [
         "object",
         "null"
       ],
+      "additionalProperties": true,
       "properties": {
         "displayVariables": {
           "description": "Display all the variables and their values.",
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         },
         "displaySegments": {
           "description": "Display segments.",
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         },
         "displaySymbols": {
           "description": "Display symbol loading.",
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         },
         "displayCode": {
           "description": "Display generated code.",
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         },
         "displayData": {
           "description": "Display generated data.",
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         },
         "rebuild": {
           "description": "Force rebuild.",
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         },
         "binFolder": {
           "description": "Bin folder for the dlls.",
-          "type": [
-            "string",
-            "null"
-          ]
+          "type": "string",
+          "default": ""
         },
         "saveGeneratedBmasm": {
           "description": "Save Generated BMASM files in the bin folder.",
-          "type": "boolean"
+          "type": "boolean",
+          "default": true
         },
         "saveGeneratedTemplate": {
           "description": "Save Generated Template C# files in the bin folder.",
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         },
         "savePreGeneratedTemplate": {
           "description": "Save Generated Pre-Template BMASM \\ C# files in the bin folder.",
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         },
         "warnOnBranchOverPage": {
           "description": "Warns when a branch jumps to a different page.",
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       }
     },
     "memoryFillValue": {
       "description": "Value to fill CPU RAM and VRAM with at startup.",
-      "type": "integer"
+      "x-category": "Startup",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0.0,
+      "maximum": 255.0
     },
     "basePath": {
       "description": "Base Path, should try to use this for all other paths.",
-      "type": [
-        "string",
-        "null"
-      ]
+      "x-category": "Program",
+      "x-editor": "folder",
+      "type": "string",
+      "default": ""
     },
     "files": {
-      "$id": "IDebugProjectFile[]",
       "description": "Files to be debugged.",
-      "type": [
-        "array",
-        "null"
-      ],
+      "x-category": "Program",
+      "type": "array",
+      "default": [],
       "items": {
-        "$id": "IDebugProjectFile",
-        "type": [
-          "object",
-          "null"
-        ],
-        "properties": {
-          "type": {
-            "type": [
-              "string",
-              "null"
+        "type": "object",
+        "oneOf": [
+          {
+            "title": "bitmagic",
+            "description": "A BitMagic source file.",
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "type": {
+                "description": "'bitmagic': A BitMagic source file.",
+                "const": "bitmagic"
+              },
+              "filename": {
+                "description": "The bmasm source file.",
+                "x-editor": "file",
+                "x-fileFilter": [
+                  "bmasm"
+                ],
+                "type": "string",
+                "default": ""
+              },
+              "outputFilename": {
+                "description": "File to write the main output to, eg 'GAME.PRG' or 'BIN/GAME.PRG'. Defaults to the source name with a .prg extension (eg main.bmasm writes MAIN.PRG). It's written with a 2-byte load address header, unless the name ends .bin.",
+                "type": "string",
+                "default": ""
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          {
+            "title": "cc65",
+            "description": "A program built with cc65 (ca65, ld65).",
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "type": {
+                "description": "'cc65': A program built with cc65 (ca65, ld65).",
+                "const": "cc65"
+              },
+              "outputs": {
+                "description": "Output files written by ld65 to debug. Filenames can use wildcards, eg 'DAT/*'.",
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "filename": {
+                      "description": "Output file written by ld65, relative to the base path. Wildcards accepted.",
+                      "x-editor": "file",
+                      "type": "string",
+                      "default": ""
+                    },
+                    "startAddress": {
+                      "description": "Optional. Load address of the file, if not set it is taken from the debug file.",
+                      "x-editor": "address",
+                      "type": "integer",
+                      "default": 0
+                    },
+                    "default": {
+                      "description": "The main output file.",
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "hasHeader": {
+                      "description": "If the file has a two byte header.",
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "referenceFile": {
+                      "description": "The source file that will be used to compare the generated data against.",
+                      "x-editor": "file",
+                      "type": "string",
+                      "default": ""
+                    }
+                  }
+                }
+              },
+              "debugFile": {
+                "description": "Debug info file written by ld65 using '--dbgfile' (cl65: '-Wl --dbgfile,<file>'). Sources must be assembled with '-g' to include line information.",
+                "x-editor": "file",
+                "x-fileFilter": [
+                  "dbg"
+                ],
+                "type": "string",
+                "default": ""
+              },
+              "objectFiles": {
+                "description": "Optional. Object files (.o) to check against the output files, to catch out of date builds. Wildcards are supported.",
+                "type": "array",
+                "default": [],
+                "items": {
+                  "x-editor": "file",
+                  "x-fileFilter": [
+                    "o"
+                  ],
+                  "type": "string"
+                }
+              },
+              "sourcePath": {
+                "description": "Additional folder to search for source files, relative to the base path.",
+                "x-editor": "folder",
+                "type": "string",
+                "default": ""
+              },
+              "includes": {
+                "description": "Additional source files (eg .mac, .inc) to use when a source file in the debug file cannot be found. Matched by filename.",
+                "type": "array",
+                "default": [],
+                "items": {
+                  "x-editor": "file",
+                  "type": "string"
+                }
+              },
+              "filemap": {
+                "description": "Replace the start of source file paths in the debug file, eg to map a build machine path to a local one.",
+                "type": "array",
+                "default": [],
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "path": {
+                      "description": "Start of the path in the debug file to replace.",
+                      "type": "string",
+                      "default": ""
+                    },
+                    "replace": {
+                      "description": "What to replace it with.",
+                      "type": "string",
+                      "default": ""
+                    }
+                  }
+                }
+              },
+              "basepath": {
+                "description": "Folder that ld65 and ca65 were run from, relative to the project.",
+                "x-editor": "folder",
+                "type": "string",
+                "default": ""
+              },
+              "config": {
+                "description": "No longer used, the debug file is used instead.",
+                "deprecated": true,
+                "deprecationMessage": "No longer used, the debug file is used instead.",
+                "type": "string",
+                "default": ""
+              },
+              "defaultOutputFile": {
+                "description": "No longer used, the debug file is used instead.",
+                "deprecated": true,
+                "deprecationMessage": "No longer used, the debug file is used instead.",
+                "type": "string",
+                "default": ""
+              }
+            },
+            "required": [
+              "type"
             ]
           }
-        },
-        "required": [
-          "type"
         ]
       }
     },
     "breakpoints": {
-      "$id": "Int32[]",
       "description": "Breakpoints to be set at system startup.",
-      "type": [
-        "array",
-        "null"
-      ],
+      "x-category": "Startup",
+      "type": "array",
+      "default": [],
       "items": {
         "type": "integer"
       }
     },
     "historySize": {
       "description": "Size of the history buffer for the history view. Must be a power of 2.",
-      "type": "integer"
+      "x-category": "Debugging",
+      "type": "integer",
+      "default": 8388608
     },
     "windowScale": {
       "description": "Multiplier to scale the display window.",
-      "type": "number"
+      "x-category": "Display and Audio",
+      "type": "number",
+      "default": 1.0
     },
     "windowPosition": {
-      "$id": "windowPosition",
       "description": "Screen position of the display window. If not set, the last position is used.",
+      "x-category": "Display and Audio",
       "type": [
         "object",
         "null"
       ],
+      "additionalProperties": true,
       "properties": {
         "x": {
           "description": "Left edge of the window's client area, in screen pixels.",
@@ -429,73 +635,82 @@
           "description": "Top edge of the window's client area, in screen pixels.",
           "type": "integer"
         }
-      },
-      "required": [
-        "x",
-        "y"
-      ]
+      }
     },
     "muteAudio": {
       "description": "Don't play audio. Emulation is unaffected.",
-      "type": "boolean"
+      "x-category": "Display and Audio",
+      "type": "boolean",
+      "default": false
     },
     "hotKeys": {
       "description": "Let the emulator window use Ctrl+Menu key combinations: Ctrl+Menu+N presses the NMI button. Off by default, so every key goes to the X16.",
-      "type": "boolean"
+      "x-category": "Display and Audio",
+      "type": "boolean",
+      "default": false
     },
     "romSource": {
-      "$id": "RomSource[]",
       "description": "Files to be loaded into ROM.",
-      "type": [
-        "array",
-        "null"
-      ],
+      "x-category": "ROM and Symbols",
+      "type": "array",
+      "default": [],
       "items": {
-        "$id": "romSource",
-        "type": [
-          "object",
-          "null"
-        ],
+        "type": "object",
+        "additionalProperties": true,
         "properties": {
           "filename": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "description": "File to load into ROM.",
+            "x-editor": "file",
+            "type": "string",
+            "default": ""
           },
           "bank": {
-            "type": "integer"
+            "description": "ROM bank to load the file into.",
+            "type": "integer",
+            "default": 0
           },
-          "address": {}
-        },
-        "required": [
-          "filename",
-          "bank",
-          "address"
-        ]
+          "address": {
+            "description": "Address in the bank to load the file at: a number, or an expression such as \"0xc000\".",
+            "x-editor": "address",
+            "type": [
+              "string",
+              "integer"
+            ],
+            "default": "0"
+          }
+        }
       }
     },
     "wifi": {
       "description": "Enable the wifi card at $9fe0",
-      "type": "boolean"
+      "x-category": "Hardware",
+      "type": "boolean",
+      "default": false
     },
     "rtc": {
       "description": "What the RTC starts at: \"host\" (the host's local date and time, the default), \"stopped\" (stopped at 2000-01-01, as the chip is at power on) or a date and time, eg \"2026-01-01T12:00:00\". Setting the time from the X16 never changes the host's.",
-      "type": [
-        "string",
-        "null"
-      ]
+      "x-category": "Startup",
+      "examples": [
+        "host",
+        "stopped"
+      ],
+      "type": "string",
+      "default": "host"
     },
     "fxFixed": {
       "description": "Make VERA FX behave like the official emulator where it differs from the hardware: steep 4bpp lines with the line helper draw properly, accumulating with the multiplier off adds the product, and polygon DATA0 reads with one-byte cycling always move the cache on a byte. Leave this off to see what a real X16 does.",
-      "type": "boolean"
+      "x-category": "Hardware",
+      "type": "boolean",
+      "default": false
     },
     "debugMode": {
       "description": "Debug something other than the 6502 code, eg BASIC: the assembly holding the debug mode, and its settings.",
+      "x-category": "Debugging",
       "type": [
         "object",
         "null"
       ],
+      "additionalProperties": true,
       "properties": {
         "package": {
           "description": "A NuGet package holding the debug mode, eg BitMagic.X16Basic.Debugger. It's downloaded once into a cache.",
@@ -520,7 +735,12 @@
         },
         "assembly": {
           "description": "Without a package, the assembly holding the debug mode (relative paths are from the project's base path), eg while developing one. With a package, the assembly's name in it.",
-          "type": "string"
+          "x-editor": "file",
+          "x-fileFilter": [
+            "dll"
+          ],
+          "type": "string",
+          "default": ""
         },
         "type": {
           "description": "The type to use, if the assembly has more than one debug mode.",
