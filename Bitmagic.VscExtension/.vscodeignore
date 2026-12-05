@@ -9,3 +9,5 @@ package-lock.json
 *.vsix
 create_extension.bat
 *.code-workspace
+package/make-icon.*
+package/ICONS.md

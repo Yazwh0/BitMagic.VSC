@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- Draws a BitMagic extension icon. make-icon.sh fills in the butterfly and the label and reads the PNG back. -->
+<html>
+<body>
+<pre id="out"></pre>
+<script>
+const label = "@@LABEL@@";
+const size = 128;
+
+const img = new Image();
+img.onload = async () => {
+    await document.fonts.ready;
+    const c = document.createElement("canvas");
+    c.width = c.height = size;
+    const g = c.getContext("2d");
+
+    // the butterfly fills the square
+    g.drawImage(img, 0, 0, size, size);
+
+    // the label: bold Arial at 29px for every icon (the size the longest label, Oscar64, fits at), white, with a
+    // 7px black outline and a soft shadow, its baseline 6px above the bottom. It has to fit in 118px across.
+    g.font = "bold 29px Arial";
+    const width = g.measureText(label).width;
+    if (width > 118) {
+        document.getElementById("out").textContent = `error: "${label}" is ${Math.round(width)}px wide at 29px; it has to fit in 118px`;
+        return;
+    }
+    g.textAlign = "center";
+    g.textBaseline = "alphabetic";
+    g.lineJoin = "round";
+    g.shadowColor = "rgba(0, 0, 0, 0.9)";
+    g.shadowBlur = 5;
+    g.lineWidth = 7;
+    g.strokeStyle = "#000";
+    g.strokeText(label, size / 2, size - 6);
+    g.shadowBlur = 0;
+    g.fillStyle = "#fff";
+    g.fillText(label, size / 2, size - 6);
+
+    // a soft edge: the outermost pixels half transparent, the corners a quarter
+    const image = g.getImageData(0, 0, size, size);
+    const d = image.data;
+    for (let y = 0; y < size; y++)
+        for (let x = 0; x < size; x++) {
+            const ex = x === 0 || x === size - 1, ey = y === 0 || y === size - 1;
+            if (ex || ey)
+                d[(y * size + x) * 4 + 3] = ex && ey ? 64 : 128;
+        }
+    g.putImageData(image, 0, 0);
+
+    document.getElementById("out").textContent = c.toDataURL("image/png");
+};
+img.src = "data:image/png;base64,@@BUTTERFLY@@";
+</script>
+</body>
+</html>
