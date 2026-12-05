@@ -433,6 +433,13 @@ async function createBoilerplate() {
 					cwd: "${workspaceRoot}"
 				}]
 		}, null, 2),
+		// VSCode offers to install these when the project is opened without them
+		'.vscode/extensions.json': JSON.stringify({
+			recommendations: [
+				"yazwh0.bitmagic",
+				"yazwh0.bitmagic-x16documentation"
+			]
+		}, null, 2),
 		".gitignore": "bin/\napp/\n"
 	};
 
