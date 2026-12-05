@@ -66,6 +66,10 @@ describe("setValue", () => {
         expect(value(setValue('{ "compileOptions": { "rebuild": true } }', schema, ["compileOptions", "rebuild"], false))).toEqual({});
     });
 
+    it("treats a bin folder of bin as the default, as no compileOptions is", () => {
+        expect(value(setValue('{ "compileOptions": { "binFolder": "Bin" } }', schema, ["compileOptions", "binFolder"], "bin"))).toEqual({});
+    });
+
     it("keeps a section with other settings in it", () => {
         expect(value(setValue('{ "compileOptions": { "rebuild": true, "binFolder": "Bin" } }', schema, ["compileOptions", "rebuild"], false)))
             .toEqual({ compileOptions: { binFolder: "Bin" } });

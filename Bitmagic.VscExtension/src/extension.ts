@@ -416,9 +416,7 @@ async function createBoilerplate() {
 			memoryFillValue: 192,
 			windowScale: 2,
 			compileOptions: {
-				binFolder: "bin",
-				displaySegments: true,
-				saveGeneratedBmasm: true
+				displaySegments: true
 			},
 			sdCardFiles: []
 		}, null, 2),
