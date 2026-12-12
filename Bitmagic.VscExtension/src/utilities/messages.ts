@@ -62,10 +62,14 @@ export class messages
     public static restoreSnapshot = "restoreSnapshot";           // DEBUGGER (custom)
     public static deleteSnapshot = "deleteSnapshot";             // DEBUGGER (custom)
     public static renameSnapshot = "renameSnapshot";             // DEBUGGER (custom)
+    public static saveSnapshot = "saveSnapshot";                 // DEBUGGER (custom)
+    public static loadSnapshot = "loadSnapshot";                 // DEBUGGER (custom)
     public static snapshotTake = "snapshotTake";
     public static snapshotRestore = "snapshotRestore";
     public static snapshotRename = "snapshotRename";
     public static snapshotDelete = "snapshotDelete";
+    public static snapshotSave = "snapshotSave";
+    public static snapshotLoad = "snapshotLoad";
     public static snapshotList = "snapshotList";
 
     public static startAudioRecording = "startAudioRecording";   // DEBUGGER (custom)

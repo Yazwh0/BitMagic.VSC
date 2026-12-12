@@ -636,6 +636,9 @@ export class FrameControlView {
                     <vscode-button appearance="secondary" id="snapshot" title="Take a snapshot" disabled>
                         <span class="codicon codicon-device-camera"></span>
                     </vscode-button>
+                    <vscode-button appearance="secondary" id="snapshot_load" title="Load a snapshot from a file" disabled>
+                        <span class="codicon codicon-folder-opened"></span>
+                    </vscode-button>
                     <vscode-dropdown id="render_mode" class="render_mode" title="What to show when stopped part way through a frame">
                         ${this._renderModeOption("beam", "Stop at beam")}
                         ${this._renderModeOption("finishFrame", "Stop at beam, finish the frame")}
@@ -650,7 +653,7 @@ export class FrameControlView {
                         <span>Snapshots don't include the SD card or the modem. Restoring won't undo anything written to the SD card, and leaves the modem and any connection as they are.</span>
                     </div>
                     <div id="snapshot_list" class="snapshot_list"></div>
-                    <div id="snapshot_empty" class="snapshot_empty">No snapshots yet. Click the camera to take one, then double click a snapshot to go back to it.</div>
+                    <div id="snapshot_empty" class="snapshot_empty">No snapshots yet. Click the camera to take one, or the folder to load a saved one, then double click a snapshot to go back to it.</div>
                 </div>
                 <script type="module" nonce="${nonce}" src="${webviewUri}"></script>
             </body>

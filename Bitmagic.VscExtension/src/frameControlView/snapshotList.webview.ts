@@ -20,11 +20,13 @@ export function setupSnapshots(post: (message: any) => void) {
     postMessage = post;
 
     (document.getElementById("snapshot") as Button).addEventListener("click", () => postMessage({ command: messages.snapshotTake }));
+    (document.getElementById("snapshot_load") as Button).addEventListener("click", () => postMessage({ command: messages.snapshotLoad }));
 }
 
 export function setSnapshotsActive(active: boolean) {
     sessionActive = active;
     (document.getElementById("snapshot") as Button).disabled = !active;
+    (document.getElementById("snapshot_load") as Button).disabled = !active;
 
     document.getElementById("snapshot_list")?.classList.toggle("disabled", !active);
 }
@@ -42,7 +44,7 @@ function snapshotRow(snapshot: SnapshotInfo): HTMLElement {
     row.title = "Double click to go back to this snapshot";
     row.addEventListener("dblclick", (event) => {
         if ((event.target as HTMLElement).closest("vscode-button"))
-            return; // double clicking rename or delete isn't a restore
+            return; // double clicking save, rename or delete isn't a restore
 
         if (sessionActive)
             postMessage({ command: messages.snapshotRestore, id: snapshot.Id });
@@ -67,6 +69,7 @@ function snapshotRow(snapshot: SnapshotInfo): HTMLElement {
     text.append(name, detail);
 
     row.append(thumbnail, text,
+        iconButton("save", "Save to a file", () => postMessage({ command: messages.snapshotSave, id: snapshot.Id })),
         iconButton("edit", "Rename", () => postMessage({ command: messages.snapshotRename, id: snapshot.Id })),
         iconButton("trash", "Delete", () => postMessage({ command: messages.snapshotDelete, id: snapshot.Id })));
 
