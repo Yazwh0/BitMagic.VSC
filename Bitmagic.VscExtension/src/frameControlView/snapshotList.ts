@@ -183,7 +183,17 @@ export class SnapshotList {
         if (!uri)
             return;
 
-        session.customRequest(messages.saveSnapshot, { Id: id, Path: uri.fsPath }).then(
+        const history = await window.showQuickPick(
+            [
+                { label: "Without the instruction history", description: "smaller, the history starts empty when it's restored", include: false },
+                { label: "With the instruction history", description: "much bigger and slower to save and load", include: true }
+            ],
+            { title: `Save snapshot #${id}` });
+
+        if (!history)
+            return;
+
+        session.customRequest(messages.saveSnapshot, { Id: id, Path: uri.fsPath, IncludeHistory: history.include }).then(
             (i: SnapshotResponse) => {
                 if (!i.Success)
                     window.showErrorMessage(`Couldn't save the snapshot. ${i.Error ?? ""}`);
