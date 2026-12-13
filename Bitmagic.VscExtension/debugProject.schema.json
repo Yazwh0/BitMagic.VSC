@@ -703,6 +703,32 @@
       "type": "boolean",
       "default": false
     },
+    "veraFlash": {
+      "description": "VERA's SPI flash (2MB, which holds its bitstreams) at the start, from a file. The file is only read; use veraFlashOutput to keep what the X16 writes. Without it the flash starts erased.",
+      "x-category": "VERA Flash",
+      "x-editor": "file",
+      "x-fileFilter": [
+        "bin"
+      ],
+      "type": "string",
+      "default": ""
+    },
+    "veraFlashOutput": {
+      "description": "Where to save VERA's SPI flash, all 2MB, when the session ends.",
+      "x-category": "VERA Flash",
+      "x-editor": "file",
+      "x-fileFilter": [
+        "bin"
+      ],
+      "type": "string",
+      "default": ""
+    },
+    "veraJp1": {
+      "description": "Start with VERA's JP1 jumper closed, which sends VERA's SPI chip select to its flash rather than the SD card, as when updating VERA from the X16. It can be changed while running.",
+      "x-category": "VERA Flash",
+      "type": "boolean",
+      "default": false
+    },
     "debugMode": {
       "description": "Debug something other than the 6502 code, eg BASIC: the assembly holding the debug mode, and its settings.",
       "x-category": "Debugging",
