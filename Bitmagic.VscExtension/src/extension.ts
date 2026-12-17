@@ -25,6 +25,7 @@ import { CpuProfilerView } from './cpuProfilerView/cpuProfilerView';
 import { FrameControlView } from './frameControlView/frameControlView';
 import { ProjectEditorProvider } from './projectEditor/projectEditor';
 import { registerLmTools } from './lmTools';
+import { registerVideoRecording } from './videoRecording';
 import { findHoverExpression } from './hoverText.logic';
 
 const bmOutput = vscode.window.createOutputChannel("BitMagic");
@@ -84,6 +85,7 @@ export function activate(context: vscode.ExtensionContext) {
 	context.subscriptions.push(vscode.debug.registerDebugAdapterDescriptorFactory('bmasm', new BitMagicDebugAdapterServerDescriptorFactory()));
 
 	registerLmTools(context);
+	registerVideoRecording(context);
 
 	// the debugger's hover: evaluate the name under the cursor, or the operand or expression around it
 	context.subscriptions.push(vscode.languages.registerEvaluatableExpressionProvider('bmasm', {
