@@ -74,4 +74,7 @@ export class messages
 
     public static startAudioRecording = "startAudioRecording";   // DEBUGGER (custom)
     public static stopAudioRecording = "stopAudioRecording";     // DEBUGGER (custom)
+
+    public static startVideoRecording = "startVideoRecording";   // DEBUGGER (custom)
+    public static stopVideoRecording = "stopVideoRecording";     // DEBUGGER (custom)
 }

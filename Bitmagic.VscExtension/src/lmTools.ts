@@ -318,6 +318,44 @@ class StopAudioRecordingTool implements vscode.LanguageModelTool<object> {
     }
 }
 
+interface StartVideoRecordingParams {
+    path?: string;
+    scale?: number;
+    lossless?: boolean;
+}
+
+// Same as X16M's start_video_recording: one video frame per emulated frame, so nothing is recorded while stopped.
+class StartVideoRecordingTool implements vscode.LanguageModelTool<StartVideoRecordingParams> {
+    async invoke(options: vscode.LanguageModelToolInvocationOptions<StartVideoRecordingParams>): Promise<vscode.LanguageModelToolResult> {
+        const session = requireActiveSession();
+        if (session instanceof vscode.LanguageModelToolResult) return session;
+
+        const { path, scale, lossless } = options.input;
+
+        try {
+            const reply = await withTimeout(session.customRequest(messages.startVideoRecording, { Path: path, Scale: scale, Lossless: lossless }), 5000);
+            return jsonResult(reply);
+        } catch (err) {
+            return errorResult("Failed to start recording video", err);
+        }
+    }
+}
+
+// waits for the MP4 to be written, which X16D gives up on after five minutes
+class StopVideoRecordingTool implements vscode.LanguageModelTool<object> {
+    async invoke(): Promise<vscode.LanguageModelToolResult> {
+        const session = requireActiveSession();
+        if (session instanceof vscode.LanguageModelToolResult) return session;
+
+        try {
+            const reply = await withTimeout(session.customRequest(messages.stopVideoRecording, { Wait: true }), 330000);
+            return jsonResult(reply);
+        } catch (err) {
+            return errorResult("Failed to stop the video recording", err);
+        }
+    }
+}
+
 interface GetVariablesParams {
     scopeName?: string;
     frameId?: number;
@@ -422,6 +460,8 @@ export function registerLmTools(context: vscode.ExtensionContext) {
         vscode.lm.registerTool("bitmagic_sendMouse", new SendMouseTool()),
         vscode.lm.registerTool("bitmagic_startAudioRecording", new StartAudioRecordingTool()),
         vscode.lm.registerTool("bitmagic_stopAudioRecording", new StopAudioRecordingTool()),
+        vscode.lm.registerTool("bitmagic_startVideoRecording", new StartVideoRecordingTool()),
+        vscode.lm.registerTool("bitmagic_stopVideoRecording", new StopVideoRecordingTool()),
         vscode.lm.registerTool("bitmagic_getVariables", new GetVariablesTool()),
         vscode.lm.registerTool("bitmagic_getOtherCompilers", new GetOtherCompilersTool(context.extensionUri))
     );

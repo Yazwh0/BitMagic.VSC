@@ -729,6 +729,47 @@
       "type": "boolean",
       "default": false
     },
+    "record": {
+      "description": "Video recording to MP4, which needs ffmpeg. Records the whole session with wholeSession, otherwise these are the settings for .capturevideo and the Start Recording command.",
+      "x-category": "Recording",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "path": {
+          "description": "The MP4 to write, relative to the project. {date} is replaced by the date and time, {n} by the next number that isn't taken. .capturevideo can name its own file.",
+          "x-editor": "file",
+          "x-fileFilter": [
+            "mp4"
+          ],
+          "type": "string",
+          "default": "recordings/capture-{n}.mp4"
+        },
+        "wholeSession": {
+          "description": "Record from the start of the session to the end.",
+          "type": "boolean",
+          "default": false
+        },
+        "scale": {
+          "description": "Whole number scale for the 640x480 display, nearest neighbour so pixels stay sharp. 2 compresses better than 1.",
+          "type": "integer",
+          "default": 2
+        },
+        "lossless": {
+          "description": "If the encoder can't keep up, wait for it rather than repeat frames. Every frame is then recorded, but the emulator can slow down.",
+          "type": "boolean",
+          "default": false
+        },
+        "ffmpegPath": {
+          "description": "ffmpeg to use. Found on the PATH if not set.",
+          "x-editor": "file",
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
     "debugMode": {
       "description": "Debug something other than the 6502 code, eg BASIC: the assembly holding the debug mode, and its settings.",
       "x-category": "Debugging",

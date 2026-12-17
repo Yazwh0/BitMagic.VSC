@@ -2,7 +2,7 @@
     "name": "bitmagic",
     "displayName": "BitMagic X16 Debugger",
     "description": "BitMagic Commander X16 Debugger and Development Solution",
-    "version": "0.1.96",
+    "version": "0.1.97",
     "preview": false,
     "publisher": "yazwh0",
     "icon": "package/butterfly.png",
@@ -496,6 +496,50 @@
                 ]
             },
             {
+                "name": "bitmagic_startVideoRecording",
+                "displayName": "Start X16 Video Recording",
+                "toolReferenceName": "x16StartVideoRecording",
+                "modelDescription": "Starts recording the active BitMagic X16 debug session's display and audio to an MP4 (H.264 and AAC), which needs ffmpeg on the PATH or the project's record.ffmpegPath. One video frame is recorded per emulated frame (59.52fps) with the audio played during it, so they stay in sync at any emulation speed, and nothing is recorded while stopped at a breakpoint or paused. Only one video recording at a time. The program can also start and stop recordings itself with the .capturevideo directive. Call x16StopVideoRecording to finish; it is also stopped when the session ends. Returns JSON: { \"Success\": boolean, \"Error\": string or null, \"Path\": the full path being written }.",
+                "canBeReferencedInPrompt": true,
+                "icon": "$(device-camera-video)",
+                "tags": [
+                    "bitmagic",
+                    "x16",
+                    "debug"
+                ],
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "path": {
+                            "type": "string",
+                            "description": "MP4 to write, relative to the project folder, or absolute. {date} is replaced by the date and time, {n} by the next free number. Defaults to the project's record.path, or recordings/capture-{n}.mp4. Missing directories are created."
+                        },
+                        "scale": {
+                            "type": "integer",
+                            "description": "Whole number scale for the 640x480 display, nearest neighbour. Defaults to the project's record.scale, or 2."
+                        },
+                        "lossless": {
+                            "type": "boolean",
+                            "description": "If the encoder can't keep up, slow the emulator rather than repeat frames. Defaults to the project's record.lossless, or false."
+                        }
+                    },
+                    "required": []
+                }
+            },
+            {
+                "name": "bitmagic_stopVideoRecording",
+                "displayName": "Stop X16 Video Recording",
+                "toolReferenceName": "x16StopVideoRecording",
+                "modelDescription": "Stops the video recording (started by x16StartVideoRecording, .capturevideo or the project's whole session recording) and waits for the MP4 to be written. Returns JSON: { \"Success\": boolean, \"Error\": string or null, \"Path\": the file written, \"Frames\": video frames recorded, \"RepeatedFrames\": frames repeated as the encoder fell behind, \"Seconds\": the length recorded (emulated running time only) }.",
+                "canBeReferencedInPrompt": true,
+                "icon": "$(debug-stop)",
+                "tags": [
+                    "bitmagic",
+                    "x16",
+                    "debug"
+                ]
+            },
+            {
                 "name": "bitmagic_getVariables",
                 "displayName": "Get X16 Variables",
                 "toolReferenceName": "x16Variables",
@@ -639,6 +683,20 @@
                 "command": "bitmagic.openpreview",
                 "title": "Show BitMagic Generated Code",
                 "category": "BitMagic"
+            },
+            {
+                "command": "bitmagic.startVideoRecording",
+                "title": "Start Video Recording",
+                "category": "BitMagic",
+                "icon": "$(device-camera-video)",
+                "enablement": "inDebugMode && debugType == bmasm"
+            },
+            {
+                "command": "bitmagic.stopVideoRecording",
+                "title": "Stop Video Recording",
+                "category": "BitMagic",
+                "icon": "$(debug-stop)",
+                "enablement": "inDebugMode && debugType == bmasm"
             }
         ],
         "debuggers": [
