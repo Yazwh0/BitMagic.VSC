@@ -242,7 +242,7 @@
 			"patterns": [
 				{
 					"name": "keyword.control.block.bmasm",
-					"match": "\\.(?i:endproc|endscope|endsegment|endstruct)\\b"
+					"match": "\\.(?i:endproc|endscope|endsegment|endstruct|union|endunion)\\b"
 				}
 			]
 		},
