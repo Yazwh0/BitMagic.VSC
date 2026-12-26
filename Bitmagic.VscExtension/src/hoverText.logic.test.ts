@@ -47,6 +47,8 @@ describe("findHoverExpression", () => {
         [".padvar private Sprite¦ ptr current", "Sprite"],
         [".constvar ¦Vera VERA = $9F20", "Vera"],
         [".struct ¦Sprite", "Sprite"],
+        [".vramvar SpriteAttr[128] ¦sprites = $1FC00", "sprites"],
+        [".vramvar ¦SpriteAttr[128] sprites = $1FC00", "SpriteAttr"],
         [".struct private ¦Sprite", "Sprite"],
         ["    lda player:fr¦ame", "player:frame"],
         [".word $1234, label, label ¦+ 2", "label + 2"],

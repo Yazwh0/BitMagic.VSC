@@ -13,8 +13,8 @@ export interface HoverExpression {
 
 // directives whose parameters are definitions: [public|private] [type [ptr]] name [=] value
 // (.struct defines a name too: [public|private] name)
-const definitions = new Set(["const", "export", "var", "constvar", "padvar", "struct"]);
-const typed = new Set(["var", "constvar", "padvar"]);
+const definitions = new Set(["const", "export", "var", "constvar", "padvar", "vramvar", "struct"]);
+const typed = new Set(["var", "constvar", "padvar", "vramvar"]);
 const builtInTypes = new Set(["byte", "sbyte", "short", "ushort", "int", "uint", "long", "ulong", "string", "proc", "ptr"]);
 
 // directives whose parameters are a list of values

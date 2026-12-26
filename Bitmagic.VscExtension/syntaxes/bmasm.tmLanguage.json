@@ -150,7 +150,7 @@
 			"patterns": [
 				{
 					"comment": "the word after the directive (and any public / private) is always the type: a built in one, or a struct. Then [n], ptr and the name, all taken here so 'Sprite player' can't be read as a C# declaration",
-					"match": "(\\.(?i:var|padvar|constvar|debugalias))\\s+(?:(public|private)\\s+)?(?:(?i:\\b(byte|sbyte|short|ushort|int|uint|long|ulong|string|proc|ptr)\\b)|([_[:alpha:]][_[:alnum:]]*))(?:\\[(\\d+)\\])?(?:\\s+(?i:(ptr))\\b)?(?:\\s+([_[:alpha:]][_[:alnum:]]*))?",
+					"match": "(\\.(?i:var|padvar|constvar|vramvar|debugalias))\\s+(?:(public|private)\\s+)?(?:(?i:\\b(byte|sbyte|short|ushort|int|uint|long|ulong|string|proc|ptr)\\b)|([_[:alpha:]][_[:alnum:]]*))(?:\\[(\\d+)\\])?(?:\\s+(?i:(ptr))\\b)?(?:\\s+([_[:alpha:]][_[:alnum:]]*))?",
 					"captures": {
 						"1": {
 							"name": "entity.name.function.pseudofunction.bmasm"
