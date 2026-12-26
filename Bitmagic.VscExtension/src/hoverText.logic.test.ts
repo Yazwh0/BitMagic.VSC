@@ -39,6 +39,18 @@ describe("findHoverExpression", () => {
         [".export feed_high feed:sample ¦+ 1", "feed:sample + 1"],
         [".constvar byte ptr ¦vera_ctrl $9f25", "vera_ctrl"],
         [".constvar public ushort score base ¦+ 2", "base + 2"],
+        // structs
+        [".padvar Sprite ¦player", "player"],
+        [".padvar Sprite ptr ¦current", "current"],
+        [".padvar ¦Sprite player", "Sprite"],
+        [".padvar Spr¦ite[8] enemies", "Sprite"],
+        [".padvar private Sprite¦ ptr current", "Sprite"],
+        [".constvar ¦Vera VERA = $9F20", "Vera"],
+        [".struct ¦Sprite", "Sprite"],
+        [".vramvar SpriteAttr[128] ¦sprites = $1FC00", "sprites"],
+        [".vramvar ¦SpriteAttr[128] sprites = $1FC00", "SpriteAttr"],
+        [".struct private ¦Sprite", "Sprite"],
+        ["    lda player:fr¦ame", "player:frame"],
         [".word $1234, label, label ¦+ 2", "label + 2"],
         [".byte $00, <¦table, >table", "table"],
     ])("%s", (line, expected) => {
@@ -53,6 +65,7 @@ describe("findHoverExpression", () => {
         "    .const ¦public X 1",
         "    .¦proc foo",
         "    .proc ¦foo",
+        "    .padvar by¦te counter",
     ])("nothing for %s", (line) => {
         expect(find(line)).toBeUndefined();
     });

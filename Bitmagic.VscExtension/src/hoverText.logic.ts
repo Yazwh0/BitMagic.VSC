@@ -12,8 +12,10 @@ export interface HoverExpression {
 }
 
 // directives whose parameters are definitions: [public|private] [type [ptr]] name [=] value
-const definitions = new Set(["const", "export", "var", "constvar", "padvar"]);
-const typed = new Set(["var", "constvar", "padvar"]);
+// (.struct defines a name too: [public|private] name)
+const definitions = new Set(["const", "export", "var", "constvar", "padvar", "vramvar", "struct"]);
+const typed = new Set(["var", "constvar", "padvar", "vramvar"]);
+const builtInTypes = new Set(["byte", "sbyte", "short", "ushort", "int", "uint", "long", "ulong", "string", "proc", "ptr"]);
 
 // directives whose parameters are a list of values
 const values = new Set(["byte", "word"]);
@@ -107,6 +109,14 @@ function inDirective(code: string, start: number, column: number): HoverExpressi
         }
 
         if (typed.has(keyword)) {
+            // a struct used as the type is a name too, for its layout
+            let typeEnd = wordStart;
+            while (typeEnd < wordEnd && /\w/.test(code[typeEnd]))
+                typeEnd++;
+            const typeName = code.substring(wordStart, typeEnd);
+            if (column >= wordStart && column <= typeEnd && typeEnd > wordStart && !builtInTypes.has(typeName.toLowerCase()))
+                return { start: wordStart, end: typeEnd, expression: typeName };
+
             pos = wordEnd; // the type
             const [ptrStart, ptrEnd] = word(code, pos, itemEnd);
             if (code.substring(ptrStart, ptrEnd) === "ptr")

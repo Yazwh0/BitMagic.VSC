@@ -13,6 +13,7 @@
 		{ "include" : "#asm-labels" },
 		{ "include" : "#asm-pseudofunctions" },
 		{ "include" : "#asm-variabledefinition" },
+		{ "include" : "#asm-namepaths" },
 		{ "include" : "#magic-import" },
 		{ "include" : "#magic-include" },
 		{ "include" : "#magic-library"},
@@ -148,7 +149,8 @@
 		"asm-variabledefinition": {
 			"patterns": [
 				{
-					"match": "(\\.var|\\.padvar|\\.constvar|\\.debugalias)\\s+(?:(public|private)\\s+)?(?i:(byte|sbyte|short|ushort|int|uint|long|ulong|string|proc))(?:\\[\\d+\\])?\\s+(?i:(ptr))?",
+					"comment": "the word after the directive (and any public / private) is always the type: a built in one, or a struct. Then [n], ptr and the name, all taken here so 'Sprite player' can't be read as a C# declaration",
+					"match": "(\\.(?i:var|padvar|constvar|vramvar|debugalias))\\s+(?:(public|private)\\s+)?(?:(?i:\\b(byte|sbyte|short|ushort|int|uint|long|ulong|string|proc|ptr)\\b)|([_[:alpha:]][_[:alnum:]]*))(?:\\[(\\d+)\\])?(?:\\s+(?i:(ptr))\\b)?(?:\\s+([_[:alpha:]][_[:alnum:]]*))?",
 					"captures": {
 						"1": {
 							"name": "entity.name.function.pseudofunction.bmasm"
@@ -160,7 +162,41 @@
 							"name": "keyword.type.bmasm"
 						},
 						"4": {
+							"name": "entity.name.type.bmasm"
+						},
+						"5": {
+							"name": "constant.numeric.decimal.bmasm"
+						},
+						"6": {
 							"name": "keyword.type.bmasm"
+						},
+						"7": {
+							"name": "entity.name.variable.bmasm"
+						}
+					}
+				}
+			]
+		},
+		"asm-namepaths": {
+			"patterns": [
+				{
+					"comment": "a name with its scope or struct path, player:frame, Sprite:size, App::counter. Taken here so C# doesn't read 'player:' as one of its labels",
+					"match": "(?<![\\w:.$%])([_[:alpha:]][_[:alnum:]]*)((?::{1,2}[_[:alpha:]][_[:alnum:]]*)+)\\b",
+					"captures": {
+						"1": {
+							"name": "variable.other.readwrite.bmasm"
+						},
+						"2": {
+							"patterns": [
+								{
+									"name": "punctuation.accessor.bmasm",
+									"match": ":"
+								},
+								{
+									"name": "variable.other.readwrite.bmasm",
+									"match": "[_[:alpha:]][_[:alnum:]]*"
+								}
+							]
 						}
 					}
 				}
@@ -168,6 +204,21 @@
 		},
 		"asm-blockstarts": {
 			"patterns": [
+				{
+					"comment": ".struct [public|private] Name. Matched from the '.', so C#'s 'struct' declaration rule can't take it",
+					"match": "(\\.(?i:struct))\\b(?:\\s+(public|private)\\b)?(?:\\s+([_[:alpha:]][_[:alnum:]]*))?",
+					"captures": {
+						"1": {
+							"name": "keyword.control.block.bmasm"
+						},
+						"2": {
+							"name": "storage.modifier.bmasm"
+						},
+						"3": {
+							"name": "entity.name.type.bmasm"
+						}
+					}
+				},
 				{
 					"comment": ".proc public / .proc private, and .scope public / .scope private",
 					"match": "([\\.\\!](?i:proc|scope))\\s+(public|private)\\b",
@@ -191,7 +242,7 @@
 			"patterns": [
 				{
 					"name": "keyword.control.block.bmasm",
-					"match": "\\.(?i:endproc|endscope|endsegment)\\b"
+					"match": "\\.(?i:endproc|endscope|endsegment|endstruct|union|endunion)\\b"
 				}
 			]
 		},
