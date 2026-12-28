@@ -141,6 +141,9 @@
 				},
 				{
 					"include": "#verbatim"
+				},
+				{
+					"include": "#plain"
 				}
 			]
 		},
@@ -224,6 +227,35 @@
 					"comment": "labels in a string are usually indented, bmasm's own rule wants them at the start of the line",
 					"name": "entity.name.label.bmasm",
 					"match": "^\\s*\\.\\w+:"
+				},
+				{
+					"include": "source.bmasm"
+				}
+			]
+		},
+		"plain": {
+			"comment": "\"...\", all on one line, where \\n is a new line and \\\" is a quote",
+			"begin": "\\$?\"",
+			"beginCaptures": {
+				"0": {
+					"name": "string.quoted.double.cs"
+				}
+			},
+			"end": "\"|$",
+			"endCaptures": {
+				"0": {
+					"name": "string.quoted.double.cs"
+				}
+			},
+			"contentName": "meta.embedded.block.bmasm",
+			"patterns": [
+				{
+					"name": "constant.character.escape.cs",
+					"match": "\\\\."
+				},
+				{
+					"name": "comment.line.bmasm",
+					"match": "(?:;|//)(?:[^\"\\\\]|\\\\[^n])*"
 				},
 				{
 					"include": "source.bmasm"
