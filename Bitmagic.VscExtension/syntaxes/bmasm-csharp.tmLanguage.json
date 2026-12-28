@@ -1,0 +1,266 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "BitMagic X16 Asm in C# strings",
+	"comment": "Injected into VS Code's C# grammar, to colour the bmasm in unit tests. The string is handed to source.bmasm, so this only finds where one starts and ends.",
+	"scopeName": "source.cs.bmasm-injection",
+	"injectionSelector": "L:source.cs - string - comment - meta.embedded.block.bmasm",
+	"patterns": [
+		{
+			"include": "#x16test"
+		},
+		{
+			"include": "#chained"
+		},
+		{
+			"include": "#files"
+		},
+		{
+			"include": "#marked"
+		}
+	],
+	"repository": {
+		"x16test": {
+			"comment": "X16Test.Code(\"\"\"...\"\"\")",
+			"begin": "\\b(X16Test)\\s*(\\.)\\s*(Code|Template|Boot)\\s*(\\()",
+			"beginCaptures": {
+				"1": {
+					"name": "entity.name.type.cs"
+				},
+				"2": {
+					"name": "punctuation.accessor.cs"
+				},
+				"3": {
+					"name": "entity.name.function.cs"
+				},
+				"4": {
+					"name": "punctuation.parenthesis.open.cs"
+				}
+			},
+			"end": "\\)",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.parenthesis.close.cs"
+				}
+			},
+			"patterns": [
+				{
+					"include": "#strings"
+				},
+				{
+					"include": "source.cs#named-argument"
+				},
+				{
+					"include": "source.cs#argument"
+				},
+				{
+					"include": "source.cs#punctuation-comma"
+				}
+			]
+		},
+		"chained": {
+			"comment": ".Booted(\"\"\"...\"\"\") and .WithCode(\"\"\"...\"\"\")",
+			"begin": "(\\.)\\s*(Booted|WithCode)\\s*(\\()",
+			"beginCaptures": {
+				"1": {
+					"name": "punctuation.accessor.cs"
+				},
+				"2": {
+					"name": "entity.name.function.cs"
+				},
+				"3": {
+					"name": "punctuation.parenthesis.open.cs"
+				}
+			},
+			"end": "\\)",
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.parenthesis.close.cs"
+				}
+			},
+			"patterns": [
+				{
+					"include": "#strings"
+				},
+				{
+					"include": "source.cs#named-argument"
+				},
+				{
+					"include": "source.cs#argument"
+				},
+				{
+					"include": "source.cs#punctuation-comma"
+				}
+			]
+		},
+		"files": {
+			"comment": "[\"lib.bmasm\"] = \"\"\"...\"\"\", for X16Test.TemplateFiles",
+			"begin": "(\\[)\\s*(\"[^\"]*\\.bmasm\")\\s*(\\])\\s*(=)",
+			"beginCaptures": {
+				"1": {
+					"name": "punctuation.squarebracket.open.cs"
+				},
+				"2": {
+					"name": "string.quoted.double.cs"
+				},
+				"3": {
+					"name": "punctuation.squarebracket.close.cs"
+				},
+				"4": {
+					"name": "keyword.operator.assignment.cs"
+				}
+			},
+			"end": "(?<=\")|(?=[^\\s\"$@])",
+			"patterns": [
+				{
+					"include": "#strings"
+				}
+			]
+		},
+		"marked": {
+			"comment": "/*lang=bmasm*/ \"\"\"...\"\"\", the way C# marks a regex",
+			"begin": "/\\*\\s*lang(?:uage)?\\s*=\\s*bmasm\\s*\\*/",
+			"beginCaptures": {
+				"0": {
+					"name": "comment.block.cs"
+				}
+			},
+			"end": "(?<=\")|(?=[^\\s\"$@])",
+			"patterns": [
+				{
+					"include": "#strings"
+				}
+			]
+		},
+		"strings": {
+			"patterns": [
+				{
+					"include": "#raw-lines"
+				},
+				{
+					"include": "#raw-single"
+				},
+				{
+					"include": "#verbatim"
+				},
+				{
+					"include": "#plain"
+				}
+			]
+		},
+		"raw-lines": {
+			"comment": "the closing quotes are always on a line of their own. 'while' looks for them at the start of each line, so nothing in the bmasm can run on past them",
+			"begin": "\\$*(\"{3,})(?=\\s*$)",
+			"beginCaptures": {
+				"0": {
+					"name": "string.quoted.double.cs"
+				}
+			},
+			"end": "\\1",
+			"endCaptures": {
+				"0": {
+					"name": "string.quoted.double.cs"
+				}
+			},
+			"patterns": [
+				{
+					"begin": "(?<=\")",
+					"while": "^(?!\\s*\"\"\")",
+					"contentName": "meta.embedded.block.bmasm",
+					"patterns": [
+						{
+							"comment": "labels in a string are usually indented, bmasm's own rule wants them at the start of the line",
+							"name": "entity.name.label.bmasm",
+							"match": "^\\s*\\.\\w+:"
+						},
+						{
+							"include": "source.bmasm"
+						}
+					]
+				}
+			]
+		},
+		"raw-single": {
+			"begin": "\\$*(\"{3,})(?!\\s*$)",
+			"beginCaptures": {
+				"0": {
+					"name": "string.quoted.double.cs"
+				}
+			},
+			"end": "\\1",
+			"endCaptures": {
+				"0": {
+					"name": "string.quoted.double.cs"
+				}
+			},
+			"contentName": "meta.embedded.block.bmasm",
+			"patterns": [
+				{
+					"include": "source.bmasm"
+				}
+			]
+		},
+		"verbatim": {
+			"comment": "@\"...\", where the code can end on the same line as the closing quote, and a quote in it is two",
+			"begin": "(?:\\$@|@\\$|@)\"",
+			"beginCaptures": {
+				"0": {
+					"name": "string.quoted.double.cs"
+				}
+			},
+			"end": "\"(?!\")",
+			"endCaptures": {
+				"0": {
+					"name": "string.quoted.double.cs"
+				}
+			},
+			"contentName": "meta.embedded.block.bmasm",
+			"patterns": [
+				{
+					"name": "comment.line.bmasm",
+					"match": "(?:;|//)(?:[^\"\\n]|\"\")*"
+				},
+				{
+					"name": "string.quoted.double.bmasm",
+					"match": "\"\"(?:[^\"\\n]*\"\")?"
+				},
+				{
+					"comment": "labels in a string are usually indented, bmasm's own rule wants them at the start of the line",
+					"name": "entity.name.label.bmasm",
+					"match": "^\\s*\\.\\w+:"
+				},
+				{
+					"include": "source.bmasm"
+				}
+			]
+		},
+		"plain": {
+			"comment": "\"...\", all on one line, where \\n is a new line and \\\" is a quote",
+			"begin": "\\$?\"",
+			"beginCaptures": {
+				"0": {
+					"name": "string.quoted.double.cs"
+				}
+			},
+			"end": "\"|$",
+			"endCaptures": {
+				"0": {
+					"name": "string.quoted.double.cs"
+				}
+			},
+			"contentName": "meta.embedded.block.bmasm",
+			"patterns": [
+				{
+					"name": "constant.character.escape.cs",
+					"match": "\\\\."
+				},
+				{
+					"name": "comment.line.bmasm",
+					"match": "(?:;|//)(?:[^\"\\\\]|\\\\[^n])*"
+				},
+				{
+					"include": "source.bmasm"
+				}
+			]
+		}
+	}
+}
