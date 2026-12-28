@@ -2,8 +2,8 @@
     "name": "bitmagic",
     "displayName": "BitMagic X16 Debugger",
     "description": "BitMagic Commander X16 Debugger and Development Solution",
-    "version": "0.1.101",
-    "preview": false,
+    "version": "0.1.102",
+    "preview": true,
     "publisher": "yazwh0",
     "icon": "package/butterfly.png",
     "homepage": "https://bitmagic.org/",
@@ -603,6 +603,22 @@
                 "configuration": "./language-configuration.csasm.json"
             }
         ],
+        "semanticTokenTypes": [
+            {
+                "id": "opcode",
+                "description": "An instruction of the CPU the code is for"
+            }
+        ],
+        "semanticTokenScopes": [
+            {
+                "language": "bmasm",
+                "scopes": {
+                    "opcode": [
+                        "entity.name.function.bmasm"
+                    ]
+                }
+            }
+        ],
         "grammars": [
             {
                 "language": "bmasm",
@@ -732,6 +748,14 @@
                                 "type": "boolean",
                                 "description": "Automatically stop after launch.",
                                 "default": false
+                            },
+                            "cpu": {
+                                "type": "string",
+                                "description": "The CPU to build for and run on, instead of the one in the project.",
+                                "enum": [
+                                    "WDC65c02",
+                                    "WDC65c816"
+                                ]
                             },
                             "debugArgs": {
                                 "type": "array",

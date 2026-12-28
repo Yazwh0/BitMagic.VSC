@@ -2,6 +2,7 @@ import { Disposable, ExtensionContext, Uri, window, ViewColumn, Webview, Webview
 import { getUri } from "../utilities/getUri";
 import { getNonce } from "../utilities/getNonce";
 import { messages } from "../utilities/messages";
+import { historyRegisters, historyRegisterWidths } from "../utilities/historyRegisters";
 
 export class HistoryView {
     public static currentPanel: HistoryView | undefined;
@@ -110,6 +111,7 @@ export class HistoryView {
         .then(reply => {
             const file = [];
             const results = reply.HistoryItems;
+            const widths = historyRegisterWidths(reply.RegisterNames, results);
 
             for (var i = 0; i < results.length; i++) {
                 const line = results[i];
@@ -118,10 +120,8 @@ export class HistoryView {
                 file.push(` Rom \$${line.RomBank?.toString(16).padStart(2, "0")}`);
 
                 file.push(` PC \$${line.Pc?.toString(16).padStart(4, "0")} `);
-                file.push(` A \$${line.A?.toString(16).padStart(2, "0")}`);
-                file.push(` X \$${line.X?.toString(16).padStart(2, "0")}`);
-                file.push(` Y \$${line.Y?.toString(16).padStart(2, "0")}`);
-                file.push(` SP \$${line.Sp?.toString(16).padStart(2, "0")} `);
+                historyRegisters(reply.RegisterNames, line).forEach(([name, value], r) => file.push(` ${name} ${value.padEnd(widths[r])}`));
+                file.push(" ");
                 file.push(`${line.Flags} --> `);
                 file.push(`${line.OpCode?.padEnd(32, " ")} `);
                 file.push(line.RawParameter ?? "");

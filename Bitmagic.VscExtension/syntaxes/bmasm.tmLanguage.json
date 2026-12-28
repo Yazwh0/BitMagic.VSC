@@ -114,12 +114,40 @@
 				{
 					"comment": "6502 Opcodes",
 					"name": "entity.name.function.bmasm.6502",
-					"match": "\\b(?i:adc|and|asl|bcc|bcs|beq|bit|bmi|bne|bpl|brk|bvc|bvs|clc|cld|cli|clv|cmp|cpx|cpy|dec|dex|dey|eor|inc|inx|iny|jmp|jsr|lda|ldx|ldy|lsr|nop|ora|pha|php|pla|plp|rol|ror|rti|rts|sbc|sec|sed|sei|sta|stx|sty|stp|tax|tay|tsx|txa|txs|tya)\\b"
+					"match": "\\b(?i:adc|and|asl|bcc|bcs|beq|bit|bmi|bne|bpl|brk|bvc|bvs|clc|cld|cli|clv|cmp|cpx|cpy|dec|dex|dey|eor|inc|inx|iny|jmp|jsr|lda|ldx|ldy|lsr|nop|ora|pha|php|pla|plp|rol|ror|rti|rts|sbc|sec|sed|sei|sta|stx|sty|stp|tax|tay|tsx|txa|txs|tya)(?:\\.(?i:[bwl]))?\\b"
 				},
 				{
 					"comment": "65C02 Opcodes",
 					"name": "entity.name.function.bmasm.65c02",
-					"match": "\\b(?i:bra|phx|phy|plx|ply|stz|trb|tsb|bbr0|bbr1|bbr2|bbr3|bbr4|bbr5|bbr6|bbr7|bbs0|bbs1|bbs2|bbs3|bbs4|bbs5|bbs6|bbs7|rmb0|rmb1|rmb2|rmb3|rmb4|rmb5|rmb6|rmb7|smb0|smb1|smb2|smb3|smb4|smb5|smb6|smb7|wai|ldd)\\b"
+					"match": "\\b(?i:bra|phx|phy|plx|ply|stz|trb|tsb|bbr0|bbr1|bbr2|bbr3|bbr4|bbr5|bbr6|bbr7|bbs0|bbs1|bbs2|bbs3|bbs4|bbs5|bbs6|bbs7|rmb0|rmb1|rmb2|rmb3|rmb4|rmb5|rmb6|rmb7|smb0|smb1|smb2|smb3|smb4|smb5|smb6|smb7|wai|ldd)(?:\\.(?i:[bwl]))?\\b"
+				},
+				{
+					"comment": "Written by JsonSchemaGenerator, opcodes: what the other CPUs have that the 65C02 doesn't. Only at the start of a line, and not if it's set to something, as they can be names in C#",
+					"match": "(?:^|(?<=\"))\\s*(?:\\.:\\s*)?((?i:asr|asw|aug|brl|bsr|cle|cop|cpz|dew|dez|inw|inz|jml|jsl|lbcc|lbcs|lbeq|lbmi|lbne|lbpl|lbra|lbvc|lbvs|ldz|mvn|mvp|neg|pea|pei|per|phb|phd|phk|phw|phz|plb|pld|plz|rep|row|rtl|rtn|see|sep|tab|taz|tba|tcd|tcs|tdc|tsc|tsy|txy|tys|tyx|tza|wdm|xba|xce)(?:\\.(?i:[bwl]))?)(?=\\s|;|$)(?!\\s*(?:[-+*/%|&^]|<<|>>)?=)",
+					"captures": {
+						"1": {
+							"name": "entity.name.function.bmasm.other"
+						}
+					}
+				},
+				{
+					"comment": "lda [$12],y. Taken whole, or C# has the brackets and doesn't know what $12 is",
+					"match": "(?<=\\w\\s|\\w\\s\\s|\\w\\s\\s\\s|\\w\\s\\s\\s\\s)(\\[)([^\\[\\]]+)(\\])(?=\\s*(?:,\\s*[yY]\\s*)?(?:;|//|$))",
+					"captures": {
+						"1": {
+							"name": "keyword.operators.indirect.bmasm"
+						},
+						"2": {
+							"patterns": [
+								{
+									"include": "$self"
+								}
+							]
+						},
+						"3": {
+							"name": "keyword.operators.indirect.bmasm"
+						}
+					}
 				}
 			]
 		},
@@ -143,6 +171,11 @@
 				{
 					"name": "entity.name.function.pseudofunction.bmasm",
 					"match": "\\.(?i:byte|word|const|export|entry|pad|align|importfile|org|cpu|machine|exception|breakpoint|nostop|stop|debugload|capturevideo|log)\\b"
+				},
+				{
+					"comment": "Written by JsonSchemaGenerator, settings: .a16 and the like, from each CPU's settings",
+					"name": "entity.name.function.pseudofunction.bmasm",
+					"match": "(?<!\\w)\\.(?i:a16|a8|i16|i8)\\b"
 				}
 			]
 		},
@@ -216,6 +249,24 @@
 						},
 						"3": {
 							"name": "entity.name.type.bmasm"
+						}
+					}
+				},
+				{
+					"comment": "Written by JsonSchemaGenerator, proc: .proc name a16 i16 returns a8",
+					"match": "([\\.\\!](?i:proc))\\s+(?:(public|private)\\s+)?([_[:alpha:]][_[:alnum:]]*)((?:\\s+(?i:a16|a8|i16|i8|any|returns)\\b)+)",
+					"captures": {
+						"1": {
+							"name": "keyword.control.block.bmasm"
+						},
+						"2": {
+							"name": "storage.modifier.bmasm"
+						},
+						"3": {
+							"name": "variable.other.readwrite.bmasm"
+						},
+						"4": {
+							"name": "storage.modifier.bmasm"
 						}
 					}
 				},

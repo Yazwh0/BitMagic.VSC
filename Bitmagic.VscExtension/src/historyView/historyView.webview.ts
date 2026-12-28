@@ -1,5 +1,6 @@
 import { provideVSCodeDesignSystem, vsCodeButton, Button, vsCodeCheckbox, Checkbox } from "@vscode/webview-ui-toolkit";
 import { messages } from "../utilities/messages";
+import { historyRegisters, historyRegisterWidths } from "../utilities/historyRegisters";
 
 provideVSCodeDesignSystem().register(
     vsCodeButton(),
@@ -86,6 +87,8 @@ function updateDisplay(messageData: historyResponse) {
     if (messageData.Index === 0)
         resultsDiv.innerHTML = "";
 
+    const widths = historyRegisterWidths(messageData.RegisterNames, results);
+
     for (var i = 0; i < results?.length; i++) {
         const p = document.createElement("p") as HTMLParagraphElement;
         p.classList.add("history");
@@ -99,17 +102,10 @@ function updateDisplay(messageData: historyResponse) {
         p.append(createSpan(" PC ", "name"))
         p.append(createSpan(`\$${results[i].Pc?.toString(16).padStart(4, "0")} `, "number"))
 
-        p.append(createSpan(" A ", "name"))
-        p.append(createSpan(`\$${results[i].A?.toString(16).padStart(2, "0")}`, "number"))
-
-        p.append(createSpan(" X ", "name"))
-        p.append(createSpan(`\$${results[i].X?.toString(16).padStart(2, "0")}`, "number"))
-
-        p.append(createSpan(" Y ", "name"))
-        p.append(createSpan(`\$${results[i].Y?.toString(16).padStart(2, "0")}`, "number"))
-
-        p.append(createSpan(" SP ", "name"))
-        p.append(createSpan(`\$${results[i].Sp?.toString(16).padStart(2, "0")}`, "number"))
+        historyRegisters(messageData.RegisterNames, results[i]).forEach(([name, value], r) => {
+            p.append(createSpan(` ${name} `, "name"))
+            p.append(createSpan(value.padEnd(widths[r]), "number"))
+        });
 
         if (results[i].Clock) {
             if (i == results?.length - 1 || i === 0) {
@@ -174,6 +170,7 @@ function createLink(text: string, spanClass: string, fileName: string, lineNumbe
 
 class historyResponse {
     HistoryItems: historyItem[] | undefined;
+    RegisterNames: string[] | undefined;
     More: boolean = false;
     Index: number = 0;
 }
@@ -189,6 +186,7 @@ class historyItem {
     X: number | undefined;
     Y: number | undefined;
     Sp: number | undefined;
+    Registers: string[] | undefined;
     Flags: string | undefined;
     SourceFile: string | undefined;
     LineNumber: number | undefined;

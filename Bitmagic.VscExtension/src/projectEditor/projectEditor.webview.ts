@@ -3,7 +3,7 @@
 // and sends the new contents back; the page is then redrawn from those.
 
 import {
-    JsonPath, Schema, displayName, findKey, formatAddress, getAt, isPlainObject, itemSchema,
+    JsonPath, Schema, displayName, enumValues, findKey, formatAddress, getAt, isPlainObject, itemSchema,
     parseAddressText, parseNumber, parseNumberList, valueTypes
 } from "./projectEditor.schema";
 
@@ -221,7 +221,7 @@ function order(category: string): number {
 type Kind = "boolean" | "enum" | "text" | "number" | "list" | "scalarList" | "section" | "json";
 
 function kindOf(schema: Schema): Kind {
-    if (schema.enum)
+    if (enumValues(schema))
         return "enum";
 
     const t = valueTypes(schema);
@@ -292,7 +292,7 @@ function renderEnum(schema: Schema, path: JsonPath, value: unknown): HTMLElement
     const select = el("select", { "data-key": keyOf(path) });
     const current = value === undefined ? schema.default : value;
 
-    const values = [...schema.enum!];
+    const values = [...enumValues(schema)!];
     if (current !== undefined && !values.some(v => v === current))
         values.unshift(current); // something the schema doesn't list, keep it showing
 
