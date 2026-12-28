@@ -613,6 +613,16 @@
                 "language": "csasm",
                 "scopeName": "source.csasm",
                 "path": "./syntaxes/csasm.tmLanguage.json"
+            },
+            {
+                "scopeName": "source.cs.bmasm-injection",
+                "path": "./syntaxes/bmasm-csharp.tmLanguage.json",
+                "injectTo": [
+                    "source.cs"
+                ],
+                "embeddedLanguages": {
+                    "meta.embedded.block.bmasm": "bmasm"
+                }
             }
         ],
         "breakpoints": [
