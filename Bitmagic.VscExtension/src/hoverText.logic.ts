@@ -151,15 +151,12 @@ function expressionOf(operand: string): { start: number; text: string } {
         return { start, text: operand.substring(start) };
     }
 
-    for (const regex of [/^\((.*)\)\s*,\s*[yY]$/, /^\((.*?)\s*,\s*[xX]\s*\)$/, /^\((.*)\)$/]) {
-        const match = regex.exec(operand);
-        if (match) {
-            const start = skip(operand, 1);
-            return { start, text: operand.substring(start, trimEnd(operand, 1 + match[1].length)) };
-        }
-    }
+    // (zp), (zp),y, (zp,x), (stack,s),y, [zp] and [zp],y. Any CPU's, whichever this is for
+    const indirect = /^([([]\s*)(.*?)\s*(?:,\s*(?:x|sp?)\s*)?[)\]]\s*(?:,\s*[yz])?$/i.exec(operand);
+    if (indirect)
+        return { start: indirect[1].length, text: indirect[2] };
 
-    const indexed = /^(.*?)\s*,\s*[xXyY]$/.exec(operand);
+    const indexed = /^(.*?)\s*,\s*[xys]$/i.exec(operand);
     if (indexed)
         return { start: 0, text: indexed[1] };
 
