@@ -603,6 +603,22 @@
                 "configuration": "./language-configuration.csasm.json"
             }
         ],
+        "semanticTokenTypes": [
+            {
+                "id": "opcode",
+                "description": "An instruction of the CPU the code is for"
+            }
+        ],
+        "semanticTokenScopes": [
+            {
+                "language": "bmasm",
+                "scopes": {
+                    "opcode": [
+                        "entity.name.function.bmasm"
+                    ]
+                }
+            }
+        ],
         "grammars": [
             {
                 "language": "bmasm",

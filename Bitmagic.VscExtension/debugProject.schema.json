@@ -192,7 +192,7 @@
       }
     },
     "machine": {
-      "description": "Machine to load globals from if there is no bmasm source.",
+      "description": "The machine the project is for. Its names, eg VERA:CTRL, can be used in the code and the debugger.",
       "x-category": "Program",
       "type": "string",
       "default": "CommanderX16",
@@ -210,6 +210,19 @@
         "CommanderX16R47",
         "CommanderX16R48",
         "CommanderX16"
+      ]
+    },
+    "cpu": {
+      "description": "The CPU the project is for, if it isn't the machine's own. The code is compiled for it, and the emulator has it.",
+      "x-category": "Program",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "WDC65c02",
+        "WDC65c816",
+        "CSG65ce02"
       ]
     },
     "keyboardBuffer": {
@@ -457,6 +470,18 @@
                 "description": "File to write the main output to, eg 'GAME.PRG' or 'BIN/GAME.PRG'. Defaults to the source name with a .prg extension (eg main.bmasm writes MAIN.PRG). It's written with a 2-byte load address header, unless the name ends .bin.",
                 "type": "string",
                 "default": ""
+              },
+              "cpu": {
+                "description": "The CPU this file is compiled for, if it isn't the project's. eg a program that's only loaded if the machine has that CPU.",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "WDC65c02",
+                  "WDC65c816",
+                  "CSG65ce02"
+                ]
               }
             },
             "required": [
