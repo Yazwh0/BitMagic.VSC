@@ -3,7 +3,7 @@
     "displayName": "BitMagic X16 Debugger",
     "description": "BitMagic Commander X16 Debugger and Development Solution",
     "version": "0.1.102",
-    "preview": false,
+    "preview": true,
     "publisher": "yazwh0",
     "icon": "package/butterfly.png",
     "homepage": "https://bitmagic.org/",
