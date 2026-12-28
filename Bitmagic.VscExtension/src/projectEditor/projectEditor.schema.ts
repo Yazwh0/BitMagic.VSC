@@ -16,6 +16,7 @@ export interface Schema {
     required?: string[];
     items?: Schema;
     oneOf?: Schema[];
+    anyOf?: Schema[];
     deprecated?: boolean;
     deprecationMessage?: string;
     "x-category"?: string;
@@ -38,6 +39,11 @@ export function hasType(schema: Schema, type: string): boolean {
 /** The schema's types, without null. */
 export function valueTypes(schema: Schema): string[] {
     return types(schema).filter(i => i !== "null");
+}
+
+/** The values to choose from, if it has them. One that can be a list as well (eg a file's 'cpu') has them for a single value. */
+export function enumValues(schema: Schema): unknown[] | undefined {
+    return schema.enum ?? schema.anyOf?.find(i => i.enum)?.enum;
 }
 
 export function isPlainObject(value: unknown): value is Record<string, unknown> {

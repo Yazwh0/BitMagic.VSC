@@ -472,15 +472,30 @@
                 "default": ""
               },
               "cpu": {
-                "description": "The CPU this file is compiled for, if it isn't the project's. eg a program that's only loaded if the machine has that CPU.",
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "enum": [
-                  "WDC65c02",
-                  "WDC65c816",
-                  "CSG65ce02"
+                "description": "The CPU this file is compiled for, if it isn't the project's. eg a program that's only loaded if the machine has that CPU. It can be a list, for a file that has to run on any of them, eg a loader. Then it can only use the instructions they all have.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "WDC65c02",
+                      "WDC65c816",
+                      "CSG65ce02"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "WDC65c02",
+                        "WDC65c816",
+                        "CSG65ce02"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
                 ]
               }
             },

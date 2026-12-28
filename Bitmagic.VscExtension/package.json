@@ -749,6 +749,14 @@
                                 "description": "Automatically stop after launch.",
                                 "default": false
                             },
+                            "cpu": {
+                                "type": "string",
+                                "description": "The CPU to build for and run on, instead of the one in the project.",
+                                "enum": [
+                                    "WDC65c02",
+                                    "WDC65c816"
+                                ]
+                            },
                             "debugArgs": {
                                 "type": "array",
                                 "description": "Extra X16D arguments",

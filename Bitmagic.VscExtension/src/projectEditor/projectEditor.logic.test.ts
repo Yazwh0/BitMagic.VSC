@@ -2,12 +2,21 @@ import { describe, expect, it } from "vitest";
 import * as fs from "fs";
 import * as path from "path";
 import { addItem, minimalChange, moveItem, parseProject, removeItem, setValue } from "./projectEditor.logic";
-import { Schema, displayName, itemSchema, parseAddressText, parseNumber, parseNumberList, schemaAt } from "./projectEditor.schema";
+import { Schema, displayName, enumValues, itemSchema, parseAddressText, parseNumber, parseNumberList, schemaAt } from "./projectEditor.schema";
 
 // the real schema, so the tests catch a generator change that would break the editor
 const schema: Schema = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "debugProject.schema.json"), "utf8"));
 
 const value = (text: string) => parseProject(text).value;
+
+describe("enumValues", () => {
+    it("has the CPUs for the project, and for a file, where it can be a list too", () => {
+        const root = { files: [{ type: "bitmagic" }] };
+        expect(enumValues(schema.properties!.cpu)).toContain("WDC65c816");
+        expect(enumValues(schemaAt(schema, root, ["files", 0, "cpu"])!)).toContain("WDC65c816");
+        expect(enumValues(schemaAt(schema, root, ["files", 0, "filename"])!)).toBeUndefined();
+    });
+});
 
 describe("setValue", () => {
     it("adds a setting that isn't the default", () => {
