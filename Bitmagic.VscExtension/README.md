@@ -2,7 +2,7 @@
 
 BitMagic is a Commander X16 Development Suite using Visual Studio Code or VSCodium. It offers the ability to develop applications for the X16 in a modern environment.
 
-It includes a comprehensive 65c02 assembler, but also supports ca65 projects.
+It includes a comprehensive 65c02 and 65816 assembler, but also supports ca65 projects.
 
 To help get you started there are some [examples](https://github.com/Yazwh0/BitMagic.Examples) within the GitHub repo.
 
